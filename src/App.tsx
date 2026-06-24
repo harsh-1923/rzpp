@@ -1,12 +1,15 @@
 import { RouterProvider } from 'react-router'
 import { CartProvider } from '@/components/cart/CartProvider'
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { router } from '@/routes/router'
 
 function App() {
   return (
-    <CartProvider>
-      <RouterProvider router={router} />
-    </CartProvider>
+    <ErrorBoundary>
+      <CartProvider>
+        <RouterProvider router={router} />
+      </CartProvider>
+    </ErrorBoundary>
   )
 }
 

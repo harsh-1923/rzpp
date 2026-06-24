@@ -7,6 +7,12 @@ const timestampFormatter = new Intl.DateTimeFormat('en-IN', {
   timeStyle: 'short',
 })
 
+function formatTimestamp(iso: string): string {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return iso
+  return timestampFormatter.format(date)
+}
+
 interface NotificationItemProps {
   notification: Notification
 }
@@ -35,7 +41,7 @@ export function NotificationItem({ notification }: NotificationItemProps) {
       </p>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{body}</p>
       <time dateTime={createdAt} className="mt-1 block text-xs text-slate-400">
-        {timestampFormatter.format(new Date(createdAt))}
+        {formatTimestamp(createdAt)}
       </time>
 
       <div className="mt-2 flex gap-2">
