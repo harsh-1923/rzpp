@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/Button'
+import { cardSurfaceClass } from '@/components/ui/Card'
 import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { useCart } from '@/hooks/useCart'
 import type { CartLineItem } from '@/machines/cartMachine'
@@ -13,7 +14,7 @@ export function CartItem({ item }: CartItemProps) {
   const { id, title, price, image, quantity } = item
 
   return (
-    <li className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+    <li className={`flex items-center gap-3 p-3 ${cardSurfaceClass}`}>
       {image ? (
         <img src={image} alt={title} className="h-16 w-16 shrink-0 rounded-lg object-cover" />
       ) : (

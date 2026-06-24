@@ -1,12 +1,16 @@
 import { useSelector } from '@xstate/react'
-import { createContext, useContext } from 'react'
 import type { ActorRefFrom } from 'xstate'
 import type { cartMachine, CartLineItem, CartProduct } from '@/machines/cartMachine'
+import { createSafeContext } from '@/utils/createSafeContext'
 
 export type CartActorRef = ActorRefFrom<typeof cartMachine>
 
-/** Shared by `CartProvider` (sets it) and `useCart` (reads it). */
-export const CartActorRefContext = createContext<CartActorRef | null>(null)
+const [CartContext, useCartActor] = createSafeContext<CartActorRef>(
+  'useCart',
+  'CartProvider',
+)
+
+export { CartContext as CartActorRefContext }
 
 export interface UseCartResult {
   items: CartLineItem[]
@@ -21,10 +25,7 @@ export interface UseCartResult {
 }
 
 export function useCart(): UseCartResult {
-  const actorRef = useContext(CartActorRefContext)
-  if (!actorRef) {
-    throw new Error('useCart must be used within a <CartProvider>')
-  }
+  const actorRef = useCartActor()
 
   // Derived values via selectors so consumers re-render only on the slice they read.
   const items = useSelector(actorRef, (snapshot) => snapshot.context.items)
