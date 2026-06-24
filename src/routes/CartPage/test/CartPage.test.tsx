@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { axe } from 'jest-axe'
 import { describe, expect, it } from 'vitest'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { CataloguePage } from '@/routes/CataloguePage'
@@ -23,6 +24,11 @@ describe('CartPage', () => {
   it('shows an empty state when the cart is empty', () => {
     renderWithProviders(<CartPage />)
     expect(screen.getByRole('heading', { name: /your cart is empty/i })).toBeInTheDocument()
+  })
+
+  it('shows a link to the catalogue when the cart is empty', () => {
+    renderWithProviders(<CartPage />)
+    expect(screen.getByRole('link', { name: /browse the catalogue/i })).toBeInTheDocument()
   })
 
   it('supports the full add → view → update → remove flow', async () => {
@@ -49,5 +55,10 @@ describe('CartPage', () => {
       screen.getByRole('button', { name: /remove aurora wireless headphones/i }),
     )
     expect(screen.getByRole('heading', { name: /your cart is empty/i })).toBeInTheDocument()
+  })
+
+  it('has no accessibility violations (empty state)', async () => {
+    const { container } = renderWithProviders(<CartPage />)
+    expect(await axe(container)).toHaveNoViolations()
   })
 })
