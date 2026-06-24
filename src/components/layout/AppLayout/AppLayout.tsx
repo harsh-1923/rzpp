@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router'
 import { NotificationCenter } from '@/components/notifications/NotificationCenter'
 import { Badge } from '@/components/ui/Badge'
+import { iconButtonClass } from '@/components/ui/IconButton'
 import { useCart } from '@/hooks/useCart'
 
 export function AppLayout() {
@@ -19,7 +20,7 @@ export function AppLayout() {
           <Link
             to="/cart"
             aria-label={itemCount > 0 ? `Cart, ${itemCount} items` : 'Cart'}
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 motion-reduce:transition-none dark:text-slate-300 dark:hover:bg-slate-800"
+            className={iconButtonClass}
           >
             <svg
               aria-hidden="true"

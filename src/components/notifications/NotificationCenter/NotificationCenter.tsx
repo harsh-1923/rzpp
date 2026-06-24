@@ -2,7 +2,7 @@ import { useActorRef, useSelector } from '@xstate/react'
 import { NotificationBell } from '@/components/notifications/NotificationBell'
 import { Dialog } from '@/components/ui/Dialog'
 import { notificationsMachine } from '@/machines/notificationsMachine'
-import { NotificationCenterContext } from './NotificationCenter.utils'
+import { NotificationCenterContext, selectUnreadCount } from './NotificationCenter.utils'
 import { NotificationFilters } from './NotificationFilters'
 import { NotificationList } from './NotificationList'
 
@@ -13,10 +13,7 @@ import { NotificationList } from './NotificationList'
  */
 export function NotificationCenter() {
   const actorRef = useActorRef(notificationsMachine)
-  const unreadCount = useSelector(
-    actorRef,
-    (snapshot) => snapshot.context.notifications.filter((n) => n.status === 'unread').length,
-  )
+  const unreadCount = useSelector(actorRef, selectUnreadCount)
 
   return (
     <NotificationCenterContext.Provider value={actorRef}>

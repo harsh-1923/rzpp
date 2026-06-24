@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { useCart } from '@/hooks/useCart'
 import { getProductById } from '@/services/productService'
@@ -14,15 +15,12 @@ export function ProductDetailPage() {
 
   if (!product) {
     return (
-      <section className="py-16 text-center">
-        <h1 className="text-xl font-semibold">Product not found</h1>
-        <p className="mt-2 text-slate-500 dark:text-slate-400">
-          We couldn&apos;t find the product you were looking for.
-        </p>
-        <Link to="/" className="mt-4 inline-block text-sky-600 underline">
-          Back to catalogue
-        </Link>
-      </section>
+      <EmptyState
+        heading="Product not found"
+        message="We couldn't find the product you were looking for."
+        linkTo="/"
+        linkLabel="Back to catalogue"
+      />
     )
   }
 

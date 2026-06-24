@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
+import { cardSurfaceClass } from '@/components/ui/Card'
 import { useCart } from '@/hooks/useCart'
 import type { Product } from '@/services/productService'
 import { formatCurrency } from '@/utils/formatCurrency'
@@ -13,7 +14,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const { id, title, price, image, category } = product
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <li className={`flex flex-col overflow-hidden ${cardSurfaceClass}`}>
       <Link
         to={`/product/${id}`}
         className="group flex flex-1 flex-col gap-1 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500"

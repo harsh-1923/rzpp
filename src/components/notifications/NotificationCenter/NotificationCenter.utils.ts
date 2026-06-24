@@ -1,17 +1,14 @@
-import { createContext, useContext } from 'react'
 import type { Notification, NotificationFilter } from '@/machines/notificationsMachine'
+import { createSafeContext } from '@/utils/createSafeContext'
 import type { NotificationsActorRef } from './NotificationCenter.types'
 
-/** Shared by the compound parent and its parts (List/Item/Filters). */
-export const NotificationCenterContext = createContext<NotificationsActorRef | null>(null)
+const [NotificationContext, useNotificationsActorInternal] = createSafeContext<NotificationsActorRef>(
+  'useNotificationsActor',
+  'NotificationCenter',
+)
 
-export function useNotificationsActor(): NotificationsActorRef {
-  const actor = useContext(NotificationCenterContext)
-  if (!actor) {
-    throw new Error('NotificationCenter parts must be rendered within <NotificationCenter>')
-  }
-  return actor
-}
+export { NotificationContext as NotificationCenterContext }
+export const useNotificationsActor = useNotificationsActorInternal
 
 /**
  * "All" is the inbox: everything except archived. "Unread" and "Archived" are their
@@ -30,6 +27,11 @@ export function filterNotifications(
     default:
       return notifications.filter((n) => n.status !== 'archived')
   }
+}
+
+/** Reusable selector — used by both NotificationCenter and NotificationFilters. */
+export function selectUnreadCount(snapshot: { context: { notifications: Notification[] } }): number {
+  return snapshot.context.notifications.filter((n) => n.status === 'unread').length
 }
 
 export const EMPTY_MESSAGE: Record<NotificationFilter, string> = {

@@ -1,7 +1,7 @@
 import { useSelector } from '@xstate/react'
 import { Button } from '@/components/ui/Button'
 import type { NotificationFilter } from '@/machines/notificationsMachine'
-import { useNotificationsActor } from './NotificationCenter.utils'
+import { selectUnreadCount, useNotificationsActor } from './NotificationCenter.utils'
 
 const FILTERS: { value: NotificationFilter; label: string }[] = [
   { value: 'all', label: 'All' },
@@ -12,10 +12,7 @@ const FILTERS: { value: NotificationFilter; label: string }[] = [
 export function NotificationFilters() {
   const actor = useNotificationsActor()
   const activeFilter = useSelector(actor, (snapshot) => snapshot.context.filter)
-  const unreadCount = useSelector(
-    actor,
-    (snapshot) => snapshot.context.notifications.filter((n) => n.status === 'unread').length,
-  )
+  const unreadCount = useSelector(actor, selectUnreadCount)
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
